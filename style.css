@@ -1,0 +1,1379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #293e5d;
+    font-family: Georgia, serif;
+}
+
+.escena {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* PARED */
+
+.pared {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #263c5c, #172b49);
+}
+
+/* TITULO */
+
+.titulo {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    text-align: center;
+    z-index: 1;
+    color: #f4e5c5;
+    text-shadow: 0 3px 10px #101d35;
+}
+
+.titulo h1 {
+    font-size: clamp(25px, 4vw, 55px);
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.titulo p {
+    margin-top: 12px;
+    font-size: clamp(12px, 1.3vw, 17px);
+    color: #c9d9ed;
+    letter-spacing: 2px;
+}
+
+/* LUCES */
+
+.luces {
+    position: absolute;
+    display: flex;
+    gap: 23px;
+    z-index: 1;
+    font-size: 19px;
+}
+
+.luces-1 {
+    top: 3%;
+    left: 8%;
+    transform: rotate(5deg);
+}
+
+.luces-2 {
+    top: 27%;
+    right: 8%;
+    transform: rotate(-8deg);
+}
+
+.luces span {
+    animation: parpadear 1.5s infinite alternate;
+}
+
+.luces span:nth-child(3n+1) {
+    color: #ffcf55;
+    animation-delay: .2s;
+}
+
+.luces span:nth-child(3n+2) {
+    color: #ff7185;
+    animation-delay: .6s;
+}
+
+.luces span:nth-child(3n) {
+    color: #6de5ff;
+    animation-delay: 1s;
+}
+
+@keyframes parpadear {
+    from {
+        opacity: .35;
+        text-shadow: none;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 15px currentColor;
+    }
+}
+
+/* PERCHERO - SE CONSERVAN TUS MEDIDAS */
+
+.perchero {
+    position: absolute;
+    left: 8%;
+    top: 11%;
+    bottom: 0;
+    width: 340px;
+    z-index: 2;
+}
+
+.poste {
+    position: absolute;
+    left: 145px;
+    top: 0;
+    bottom: 0;
+    width: 27px;
+    border-radius: 14px;
+    background: linear-gradient(
+        90deg,
+        #80502b,
+        #c18b50,
+        #d5a268,
+        #956238
+    );
+}
+
+.base {
+    position: absolute;
+    bottom: 0;
+    left: 85px;
+    width: 150px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        #bd8950,
+        #95602f,
+        #704522
+    );
+    box-shadow: 0 3px 5px rgba(0,0,0,.2);
+}
+
+.gancho {
+    position: absolute;
+    width: 125px;
+    height: 21px;
+    border-radius: 20px;
+    background: linear-gradient(
+        180deg,
+        #d5a268,
+        #a87540,
+        #80502b
+    );
+    transform-origin: 10px center;
+}
+
+.gancho-1 {
+    left: 160px;
+    top: 110px;
+    transform: rotate(-22deg);
+}
+
+.gancho-2 {
+    left: 150px;
+    top: 285px;
+    transform: rotate(205deg);
+}
+
+.gancho-3 {
+    display: none;
+}
+
+/* SOMBRERO - SE CONSERVAN TUS MEDIDAS */
+
+.sombrero {
+    position: absolute;
+    top: 40px;
+    left: 185px;
+    width: 270px;
+    height: 150px;
+    transform: rotate(45deg) scale(1.3);
+    transform-origin: center center;
+    z-index: 4;
+}
+
+.ala {
+    position: absolute;
+    left: 0;
+    top: 72px;
+    width: 200px;
+    height: 49px;
+    background: linear-gradient(
+        180deg,
+        #f5d68d,
+        #d9ad56
+    );
+    border: 3px solid #a77a32;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.copa {
+    position: absolute;
+    left: 55px;
+    top: 3px;
+    width: 105px;
+    height: 88px;
+    background: linear-gradient(
+        120deg,
+        #f5d78e,
+        #e5bd68,
+        #c99a43
+    );
+    border: 3px solid #a77a32;
+    border-radius: 48% 48% 25% 25% / 60% 60% 25% 25%;
+    z-index: 2;
+}
+
+.cinta {
+    position: absolute;
+    left: 57px;
+    top: 65px;
+    width: 101px;
+    height: 17px;
+    background: #b52b30;
+    border-top: 2px solid #d34b45;
+    border-bottom: 2px solid #842020;
+    z-index: 3;
+}
+
+/* MESA */
+
+.mesa {
+    position: absolute;
+    top: 44%;
+    left: 0;
+    width: 100%;
+    height: 56%;
+    z-index: 5;
+}
+
+.tablero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 390px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(120,75,35,.07) 3px,
+            transparent 8px
+        ),
+        linear-gradient(
+            180deg,
+            #f0d5ae,
+            #d2ad7d
+        );
+    clip-path: polygon(
+        3% 0,
+        97% 0,
+        100% 100%,
+        0 100%
+    );
+    box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+.tablero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    background: linear-gradient(
+        180deg,
+        #c69a6b,
+        #95643e
+    );
+}
+
+.mesa::after {
+    content: "";
+    position: absolute;
+    top: 390px;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: linear-gradient(
+        180deg,
+        #c69a6b,
+        #a7794d
+    );
+}
+
+.pata {
+    position: absolute;
+    top: 455px;
+    width: 55px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #95643d,
+        #d0a477,
+        #a9794d
+    );
+}
+
+.pata-izq {
+    left: 10%;
+}
+
+.pata-der {
+    right: 10%;
+}
+
+/* OBJETOS */
+
+.objetos {
+    position: absolute;
+    top: 28px;
+    left: 3%;
+    width: 94%;
+    height: 350px;
+    z-index: 8;
+}
+
+.objeto {
+    position: absolute;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: transform .25s ease, filter .25s ease;
+    color: #263b59;
+}
+
+.objeto:hover {
+    transform: translateY(-7px) scale(1.035);
+    filter: drop-shadow(0 8px 8px rgba(40,50,70,.2));
+}
+
+.objeto:focus-visible {
+    outline: 3px solid #315b91;
+    outline-offset: 5px;
+}
+
+/* --------------------------------
+   BEBIDAS
+-------------------------------- */
+
+.bebidas {
+    left: 2%;
+    top: 10px;
+    width: 285px;
+    height: 165px;
+}
+
+.botellas {
+    height: 165px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* BOTELLA DE VINO */
+
+.vino {
+    position: relative;
+    width: 57px;
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(3px 5px 4px rgba(0,0,0,.2));
+}
+
+.vino-tapa {
+    width: 17px;
+    height: 12px;
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(90deg, #5b1728, #a13d50, #501421);
+    z-index: 2;
+}
+
+.vino-cuello {
+    width: 20px;
+    height: 35px;
+    margin-top: -1px;
+    background: linear-gradient(90deg, #421827, #87364a, #421827);
+    border-radius: 2px 2px 0 0;
+}
+
+.vino-cuerpo {
+    position: relative;
+    width: 56px;
+    height: 105px;
+    margin-top: -2px;
+    border-radius: 12px 12px 15px 15px;
+    background: linear-gradient(
+        90deg,
+        #321522,
+        #713047,
+        #9a4355,
+        #4b1b2e
+    );
+    border: 1px solid #451c2b;
+    box-shadow: inset 5px 0 8px rgba(255,255,255,.08);
+}
+
+.etiqueta-vino {
+    position: absolute;
+    top: 34px;
+    left: 5px;
+    width: 44px;
+    height: 45px;
+    background: linear-gradient(135deg, #f2e3c4, #c9a66e);
+    border: 1px solid #987443;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #542b2c;
+}
+
+.etiqueta-vino span {
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+.etiqueta-vino strong {
+    font-size: 9px;
+    margin: 3px 0;
+}
+
+.etiqueta-vino small {
+    font-size: 5px;
+}
+
+/* GASEOSAS PERSONALES */
+
+.gaseosa {
+    position: relative;
+    width: 43px;
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(2px 5px 4px rgba(0,0,0,.2));
+}
+
+.tapa {
+    width: 17px;
+    height: 8px;
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(90deg, #d4d4d4, white, #888);
+    z-index: 2;
+}
+
+.cuello {
+    width: 19px;
+    height: 15px;
+    background: inherit;
+    border-radius: 3px 3px 0 0;
+    position: relative;
+    z-index: 1;
+}
+
+.cuerpo {
+    position: relative;
+    width: 43px;
+    height: 89px;
+    margin-top: -1px;
+    border-radius: 10px 10px 12px 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.2);
+    box-shadow: inset 5px 0 7px rgba(255,255,255,.15);
+}
+
+.coca .cuello,
+.coca .cuerpo {
+    background: linear-gradient(90deg, #720d16, #e32935, #a30e1b);
+}
+
+.inka .cuello,
+.inka .cuerpo {
+    background: linear-gradient(90deg, #a96b08, #f5c52e, #d08b0b);
+}
+
+.etiqueta {
+    position: absolute;
+    left: 0;
+    top: 34px;
+    width: 100%;
+    min-height: 29px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #fff8e9;
+    border-top: 2px solid rgba(255,255,255,.7);
+    border-bottom: 2px solid rgba(0,0,0,.1);
+    padding: 2px;
+}
+
+.coca .etiqueta strong {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 8px;
+    color: #bd1421;
+}
+
+.inka .etiqueta strong {
+    font-size: 8px;
+    color: #185c9c;
+}
+
+/* FRUGOS EN CAJITA */
+
+.frugos {
+    width: 39px;
+    height: 83px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(2px 4px 3px rgba(0,0,0,.2));
+}
+
+.frugos-tapa {
+    width: 10px;
+    height: 8px;
+    background: #d7d7d7;
+    border-radius: 2px 2px 0 0;
+}
+
+.frugos-caja {
+    width: 39px;
+    height: 74px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(110deg, #f5c65a, #f5e0a0, #d99132);
+    border: 1px solid #b47c2b;
+    border-radius: 3px 3px 5px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.frugos-logo {
+    margin-top: 12px;
+    font-size: 8px;
+    font-weight: bold;
+    color: #7b351a;
+    transform: rotate(-5deg);
+}
+
+.frugos-fruta {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.frugos-caja small {
+    font-size: 5px;
+    color: #753a1c;
+}
+
+/* --------------------------------
+   TAZONES DE FRUTAS
+-------------------------------- */
+
+.frutas {
+    left: 42%;
+    top: 20px;
+    width: 280px;
+    height: 145px;
+}
+
+.tazones {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 17px;
+}
+
+.tazon {
+    width: 125px;
+    height: 105px;
+    position: relative;
+    border-radius: 12px 12px 48% 48%;
+    overflow: hidden;
+    background: linear-gradient(
+        100deg,
+        #8faac5,
+        #e3edf5 35%,
+        #b0c5d9 75%,
+        #718da9
+    );
+    border: 3px solid #7895b6;
+    box-shadow:
+        inset 0 -8px 12px rgba(39,67,98,.2),
+        0 7px 9px rgba(50,45,35,.2);
+}
+
+.tazon::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: -2px;
+    top: -2px;
+    width: calc(100% + 4px);
+    height: 19px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse at center,
+        #718ba5 0%,
+        #718ba5 55%,
+        #d8e6f1 59%,
+        #a9bfd3 75%,
+        #7895b6 100%
+    );
+    border: 2px solid #7895b6;
+}
+
+.frutas-tazon {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 5px;
+    height: 78px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-content: flex-end;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1px;
+    padding: 4px 2px 0;
+}
+
+.frutas-tazon span {
+    display: block;
+    position: relative;
+}
+
+/* UVAS */
+
+.tazon-uvas .frutas-tazon span {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #d99bff, #8535aa 55%, #4c176c);
+    box-shadow:
+        inset -3px -4px 4px rgba(30,0,50,.25),
+        1px 2px 2px rgba(0,0,0,.2);
+}
+
+.tazon-uvas .frutas-tazon span:nth-child(3n) {
+    background: radial-gradient(circle at 30% 25%, #dca4ff, #963fba 60%, #531a72);
+}
+
+.tazon-uvas .frutas-tazon span:nth-child(4n) {
+    width: 21px;
+    height: 21px;
+}
+
+/* FRESAS */
+
+.tazon-fresas .frutas-tazon span {
+    width: 24px;
+    height: 26px;
+    border-radius: 48% 48% 55% 55%;
+    background: radial-gradient(circle at 30% 25%, #ff9b9b, #e52d3d 55%, #a70f27);
+    clip-path: polygon(0 0, 100% 0, 90% 70%, 50% 100%, 10% 70%);
+    box-shadow: inset -3px -3px 4px rgba(90,0,0,.2);
+}
+
+.tazon-fresas .frutas-tazon span::after {
+    content: "· ·";
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    color: #ffe7a0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.base-tazon {
+    position: absolute;
+    bottom: 4px;
+    left: 38px;
+    width: 45px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.25);
+}
+
+/* --------------------------------
+   FLORERO Y FLORES
+-------------------------------- */
+
+.florero {
+    right: 4%;
+    top: 28px;
+    width: 180px;
+    height: 195px;
+}
+
+.ramo {
+    position: relative;
+    height: 125px;
+    width: 160px;
+    margin: auto;
+}
+
+/* TALLOS */
+
+.tallo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 95px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #276344, #6ca56c);
+    transform-origin: bottom center;
+}
+
+.tallo-1 {
+    transform: rotate(-28deg);
+    height: 93px;
+}
+
+.tallo-2 {
+    transform: rotate(-14deg);
+    height: 110px;
+}
+
+.tallo-3 {
+    transform: rotate(5deg);
+    height: 105px;
+}
+
+.tallo-4 {
+    transform: rotate(19deg);
+    height: 95px;
+}
+
+.tallo-5 {
+    transform: rotate(30deg);
+    height: 85px;
+}
+
+/* FLORES */
+
+.flor {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    z-index: 2;
+}
+
+.flor i {
+    position: absolute;
+    left: 14px;
+    top: 1px;
+    width: 14px;
+    height: 22px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(180deg, #b8dcff, #398bd2);
+    transform-origin: 7px 20px;
+    box-shadow: inset -2px -2px 3px rgba(0,40,100,.2);
+}
+
+.flor i:nth-child(1) {
+    transform: rotate(0deg);
+}
+
+.flor i:nth-child(2) {
+    transform: rotate(72deg);
+}
+
+.flor i:nth-child(3) {
+    transform: rotate(144deg);
+}
+
+.flor i:nth-child(4) {
+    transform: rotate(216deg);
+}
+
+.flor i:nth-child(5) {
+    transform: rotate(288deg);
+}
+
+.flor b {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffed9a, #d99c27);
+    z-index: 3;
+    box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+.flor-1 {
+    left: 8px;
+    top: 35px;
+    transform: scale(.85) rotate(-12deg);
+}
+
+.flor-2 {
+    left: 35px;
+    top: 3px;
+    transform: scale(1.05) rotate(8deg);
+}
+
+.flor-3 {
+    left: 65px;
+    top: 10px;
+    transform: scale(.95) rotate(-8deg);
+}
+
+.flor-4 {
+    left: 95px;
+    top: 10px;
+    transform: scale(.8) rotate(15deg);
+}
+
+.flor-5 {
+    left: 100px;
+    top: 30px;
+    transform: scale(.75) rotate(10deg);
+}
+
+/* JARRÓN */
+
+.jarron {
+    position: relative;
+    margin: -3px auto 0;
+    width: 105px;
+    height: 91px;
+    border-radius: 12px 12px 40% 40%;
+    background: linear-gradient(
+        90deg,
+        #123c76,
+        #286eb0,
+        #74b5dc,
+        #27659e,
+        #153d76
+    );
+    border: 3px solid #163e70;
+    box-shadow:
+        inset 7px 0 9px rgba(255,255,255,.12),
+        3px 7px 9px rgba(0,0,0,.2);
+}
+
+.boca-jarron {
+    position: absolute;
+    top: -5px;
+    left: 7px;
+    width: 85px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #8bc2e2, #174a82);
+    border: 2px solid #173c70;
+}
+
+.brillo-jarron {
+    position: absolute;
+    top: 22px;
+    left: 13px;
+    width: 8px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.22);
+    transform: rotate(8deg);
+}
+
+/* --------------------------------
+   CARTA
+-------------------------------- */
+
+.carta {
+    left: 53%;
+    top: 195px;
+    width: 220px;
+    transform: rotate(-5deg);
+}
+
+.papel {
+    position: relative;
+    width: 190px;
+    height: 105px;
+    margin: auto;
+    background: linear-gradient(135deg, #fff9e9, #f0dfbd);
+    border: 1px solid #c7a879;
+    box-shadow: 3px 5px 8px rgba(0,0,0,.2);
+    padding: 15px;
+    text-align: left;
+    color: #455879;
+    font-size: 15px;
+}
+
+.papel::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(172,139,91,.25);
+    pointer-events: none;
+}
+
+.lineas {
+    width: 100%;
+    height: 1px;
+    margin-top: 15px;
+    background: #c8b99e;
+}
+
+.lineas.corta {
+    width: 65%;
+    margin-top: 12px;
+}
+
+.corazon {
+    position: absolute;
+    right: 13px;
+    bottom: 5px;
+    color: #a94d69;
+    font-size: 25px;
+}
+
+/* --------------------------------
+   MODAL
+-------------------------------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(9,20,38,.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+.modal.activo {
+    display: flex;
+    animation: aparecer .25s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.contenido-modal {
+    position: relative;
+    width: min(430px, 90vw);
+    padding: 45px 35px;
+    background: linear-gradient(145deg, #f9f2e5, #e2eafa);
+    border: 4px solid #7195bb;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0,0,0,.35);
+    animation: subir .35s ease;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(25px) scale(.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.contenido-modal h2 {
+    color: #294b75;
+    margin: 15px 0;
+    font-size: 25px;
+}
+
+.contenido-modal p {
+    color: #3e506b;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.decoracion-modal {
+    font-size: 38px;
+}
+
+.firma {
+    margin-top: 25px;
+    color: #577da8;
+    font-style: italic;
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    color: #486789;
+    cursor: pointer;
+}
+
+/* --------------------------------
+   PANTALLAS PEQUEÑAS
+-------------------------------- */
+
+@media (max-width: 700px) {
+
+    .titulo {
+        width: 85%;
+    }
+
+    .titulo h1 {
+        letter-spacing: 2px;
+    }
+
+    .perchero {
+        left: -55px;
+        transform: scale(.7);
+        transform-origin: top left;
+    }
+
+    .objetos {
+        transform: scale(.7);
+        transform-origin: top left;
+        width: 140%;
+    }
+}
+/* Agrandar los objetos completos */
+.bebidas {
+    transform: scale(1.5);
+    transform-origin: left center;
+}
+
+.frutas {
+    transform: scale(1.3);
+    transform-origin: center center;
+}
+
+.florero {
+    transform: scale(1.3);
+    transform-origin: right center;
+}
+
+.carta {
+    transform: scale(1.3) rotate(-5deg);
+    transform-origin: center center;
+}
+
+/* --------------------------------
+   EXHIBICION DE LAS TRES ESPADAS DE ZORO
+-------------------------------- */
+
+.espadas {
+    position: absolute;
+    top: 19%;
+    left: 39%;
+    width: 570px;
+    height: 155px;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 7px rgba(0,0,0,.28));
+}
+
+.soporte-espadas {
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    top: 4px;
+    height: 137px;
+    border-radius: 9px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            rgba(75,39,18,.12) 3px,
+            transparent 7px
+        ),
+        linear-gradient(90deg, #754521, #bd8750 22%, #d3a16a 50%, #a66c3c 78%, #6c3e20);
+    border: 3px solid #704321;
+    box-shadow:
+        inset 0 3px 5px rgba(255,230,185,.25),
+        inset 0 -5px 8px rgba(55,25,10,.25),
+        0 5px 10px rgba(0,0,0,.25);
+}
+
+.soporte-espadas::before,
+.soporte-espadas::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    width: 13px;
+    height: 105px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #5b351d, #d2a06a, #704322);
+    border: 1px solid #57351e;
+    box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+
+.soporte-espadas::before {
+    left: 45px;
+}
+
+.soporte-espadas::after {
+    right: 45px;
+}
+
+.espada {
+    position: absolute;
+    left: 27px;
+    width: 516px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+}
+
+.espada-wado {
+    top: 17px;
+}
+
+.espada-kitetsu {
+    top: 57px;
+}
+
+.espada-enma {
+    top: 97px;
+}
+
+/* Empuñaduras: trenzado en rombos y pomo */
+.empuñadura {
+    position: relative;
+    flex: 0 0 91px;
+    height: 17px;
+    border-radius: 9px 3px 3px 9px;
+    border: 1px solid rgba(35,25,20,.65);
+    overflow: hidden;
+    box-shadow:
+        inset 0 3px 4px rgba(255,255,255,.22),
+        inset 0 -3px 4px rgba(0,0,0,.25),
+        0 2px 3px rgba(0,0,0,.3);
+}
+
+.empuñadura::before {
+    content: "";
+    position: absolute;
+    inset: 1px 5px;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 7px,
+            rgba(255,255,255,.85) 7px 9px,
+            transparent 9px 14px
+        ),
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 7px,
+            rgba(20,20,25,.5) 7px 9px,
+            transparent 9px 14px
+        );
+    opacity: .9;
+}
+
+.empuñadura::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 3px;
+    width: 7px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #b18a45, #f4d78b, #87612b);
+    border: 1px solid #765222;
+}
+
+.espada-wado .empuñadura {
+    background: linear-gradient(180deg, #f8f4e9, #d8d4c9, #aaa69c);
+}
+
+.espada-kitetsu .empuñadura {
+    background: linear-gradient(180deg, #8d2530, #4d101d, #a53b43);
+}
+
+.espada-enma .empuñadura {
+    background: linear-gradient(180deg, #9a6ac0, #4e286e, #25163d);
+}
+
+/* Guardas redondeadas, con siluetas distintas */
+.guarda {
+    position: relative;
+    flex: 0 0 19px;
+    height: 27px;
+    margin-left: -2px;
+    z-index: 3;
+    border: 2px solid #8b682f;
+    background: linear-gradient(90deg, #a77a35, #f2d58a, #8b642c);
+    box-shadow: 0 2px 3px rgba(0,0,0,.3);
+}
+
+.espada-wado .guarda {
+    border-radius: 50%;
+    width: 19px;
+    height: 25px;
+}
+
+.espada-kitetsu .guarda {
+    width: 22px;
+    height: 25px;
+    flex-basis: 22px;
+    border-radius: 42% 42% 48% 48%;
+    clip-path: polygon(50% 0, 100% 22%, 88% 80%, 50% 100%, 12% 80%, 0 22%);
+}
+
+.espada-enma .guarda {
+    width: 23px;
+    height: 27px;
+    flex-basis: 23px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #f5dfa0 0 22%, transparent 24%),
+        linear-gradient(90deg, #9d7134, #f5d88d, #9d7134);
+}
+
+/* Vainas */
+.vaina {
+    position: relative;
+    flex: 1;
+    height: 17px;
+    margin-left: -1px;
+    border-radius: 3px 11px 11px 3px;
+    border: 1px solid rgba(35,25,20,.55);
+    box-shadow:
+        inset 0 3px 4px rgba(255,255,255,.35),
+        inset 0 -3px 4px rgba(0,0,0,.25),
+        0 3px 4px rgba(0,0,0,.25);
+    overflow: visible;
+}
+
+.vaina::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 18px;
+    top: 3px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.38);
+}
+
+.vaina::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: -2px;
+    width: 13px;
+    height: 19px;
+    border-radius: 2px 8px 8px 2px;
+    background: inherit;
+    border: 1px solid rgba(35,25,20,.55);
+    box-shadow: inset -3px 0 3px rgba(0,0,0,.18);
+}
+
+.vaina i {
+    position: absolute;
+    top: -2px;
+    width: 5px;
+    height: 19px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8e6a37, #f0d28a, #8e6a37);
+    border: 1px solid rgba(75,50,20,.5);
+    z-index: 2;
+}
+
+.vaina i:nth-child(1) {
+    left: 24px;
+}
+
+.vaina i:nth-child(2) {
+    right: 25px;
+}
+
+.vaina i:nth-child(3) {
+    right: 8px;
+    width: 4px;
+}
+
+.espada-wado .vaina {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 17px,
+            rgba(120,120,120,.16) 17px 19px,
+            transparent 19px 34px
+        ),
+        linear-gradient(180deg, #fffef8, #d9d8d0 48%, #aaa9a2);
+    border-color: #8e8b82;
+}
+
+.espada-kitetsu .vaina {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 18px,
+            rgba(255,205,160,.22) 18px 20px,
+            transparent 20px 36px
+        ),
+        linear-gradient(180deg, #a8323b, #701a27 52%, #3e101b);
+    border-color: #4a1720;
+}
+
+.espada-enma .vaina {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 16px,
+            rgba(235,200,255,.25) 16px 18px,
+            transparent 18px 34px
+        ),
+        linear-gradient(180deg, #8050a5, #512b76 52%, #291b48);
+    border-color: #2b1942;
+}
+
+/* Pequeños apoyos inferiores para que parezcan colgadas */
+.espada::after {
+    content: "";
+    position: absolute;
+    left: 115px;
+    bottom: -8px;
+    width: 12px;
+    height: 10px;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(90deg, #6d4324, #d0a06b, #704522);
+    box-shadow: 330px 0 0 -0px #98683d;
+    opacity: .95;
+}
+
+/* Ajuste en pantallas pequeñas */
+@media (max-width: 700px) {
+    .espadas {
+        top: 31%;
+        left: 31%;
+        transform: scale(.62);
+        transform-origin: top left;
+    }
+}
+/* AGRANDAR LAS TRES ESPADAS DE ZORO */
+.espadas {
+    transform: scale(1.5);
+    transform-origin: center center;
+}
